@@ -229,7 +229,7 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); ma
     <div class="lifters" id="lifters"></div>
   </header>
 
-  <div class="acct" id="acct" hidden><span id="acctEmail"></span><button class="link" type="button" id="signOut">Sign out</button></div>
+  <div class="acct" id="acct" hidden><span id="acctEmail"></span><span title="App version">· v9</span><button class="link" type="button" id="signOut">Sign out</button></div>
 
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" id="tabLifts" aria-selected="true" aria-controls="viewLifts" data-tab="lifts">Lifts</button>
@@ -1286,7 +1286,13 @@ window.addEventListener("resize", () => { clearTimeout(renderFuel.t); renderFuel
 showTab(tab);
 hookAI();
 connect();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  // When a new version installs while the app is open, reload once so it's used right away.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {});
+}
 </script>
 <!-- AI meal estimates through Firebase AI Logic (Gemini). Needs AI Logic switched on in the Firebase console.
      If it can't load, the Calories tab falls back to manual entry only. -->
