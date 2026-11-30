@@ -9,5 +9,5 @@ window.SPOTME_FIREBASE = {
   // Gemini models for photo calorie estimates (Firebase → AI Logic), tried in order.
   // Each has its own free daily limit; when one runs out the app moves to the next.
   // Remove or replace any that Google retires.
-  aiModels: ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
+  aiModels: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"],
 };
