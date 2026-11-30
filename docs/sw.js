@@ -1,5 +1,5 @@
 // Network first so updates show up right away; cached copy when the gym has no signal.
-const CACHE = "spotme-v7";
+const CACHE = "spotme-v8";
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "touch-icon-180.png", "app-icon-192.png", "app-icon-512.png"];
 
 self.addEventListener("install", e => {

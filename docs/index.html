@@ -378,7 +378,8 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); ma
 
           <form id="modeManual" hidden autocomplete="off">
             <div class="field"><label class="label" for="mName">Food</label>
-              <input id="mName" maxlength="80" placeholder="e.g. Greek yogurt, 1 cup" required list="foodNames"></div>
+              <input id="mName" maxlength="80" placeholder="e.g. Greek yogurt, 1 cup (numbers fill in for you)" required list="foodNames"></div>
+            <p class="muted" id="mFill" hidden style="font-size:13px;margin:8px 0 0"></p>
             <div class="mgrid">
               <div class="field"><label class="label" for="mKcal">Calories</label><input id="mKcal" inputmode="numeric" placeholder="kcal" required></div>
               <div class="field"><label class="label" for="mP">Protein g</label><input id="mP" inputmode="decimal" placeholder="0"></div>
@@ -994,6 +995,48 @@ $("#modeManual").addEventListener("submit", e => {
   addEntries([{ name, kcal, p: numIn($("#mP").value, 1000), c: numIn($("#mC").value, 1000), f: numIn($("#mF").value, 1000) }], "manual");
   e.target.reset(); toast(`Added ${name} · ${kcal} kcal`);
 });
+
+/* manual entry: fill in calories and macros once you stop typing the food name.
+   Order: a food you've logged before (free) → a cached AI answer (free) → a new AI estimate.
+   Never overwrites numbers you typed yourself. */
+const FILL_KEY = "spotme-fill-v1";
+const fillCache = safeLS(() => JSON.parse(localStorage.getItem(FILL_KEY))) || {};
+let fillT = null, fillSeq = 0, fillBusy = "", numsTouched = false;
+// Autofill sets .value directly (no input event), so any input event here means you typed it.
+["#mKcal", "#mP", "#mC", "#mF"].forEach(id => $(id).addEventListener("input", () => { numsTouched = true; }));
+$("#modeManual").addEventListener("reset", () => { numsTouched = false; fillSeq++; fillBusy = ""; clearTimeout(fillT); fillStatus(""); });
+function fillStatus(text, spin) {
+  const el = $("#mFill"); el.hidden = !text;
+  el.innerHTML = spin ? `<span class="spin"></span>${esc(text)}` : esc(text || "");
+}
+function setNums(v) { $("#mKcal").value = v.kcal; $("#mP").value = v.p; $("#mC").value = v.c; $("#mF").value = v.f; }
+async function autofill() {
+  const name = $("#mName").value.trim().replace(/\s+/g, " "), k = key(name);
+  if (name.length < 3 || numsTouched || fillBusy === k) return;
+  const seq = ++fillSeq;
+  const past = fuel.meals.find(m => key(m.name) === k);
+  if (past) { setNums({ kcal: Math.round(+past.kcal || 0), p: Math.round(+past.p || 0), c: Math.round(+past.c || 0), f: Math.round(+past.f || 0) }); fillStatus("Filled in from the last time you logged this."); return; }
+  if (fillCache[k]) { setNums(fillCache[k]); fillStatus(`AI estimate${fillCache[k].serving ? ` for ${fillCache[k].serving}` : ""}. Check it, then add.`); return; }
+  if (!fuel.ai) return;
+  fillBusy = k; fillStatus("Looking up the calories…", true);
+  const prompt = `Estimate the nutrition for this entry in a personal calorie log: "${name.replace(/"/g, "'")}"
+If it lists several foods, add them together into one total. If no amount is given, assume one typical serving. Round kcal to the nearest 5 and grams to whole numbers.
+Reply with only JSON in exactly this shape:
+{"kcal":210,"p":20,"c":22,"f":7,"serving":"short description of the amount you assumed, e.g. 1 bar (55 g)"}`;
+  try {
+    const r = parseJSON(await fuel.ai(prompt, null));
+    if (seq !== fillSeq || numsTouched || key($("#mName").value) !== k) return;
+    const v = { kcal: numIn(r?.kcal, 10000), p: numIn(r?.p, 1000), c: numIn(r?.c, 1000), f: numIn(r?.f, 1000), serving: String(r?.serving || "").slice(0, 60) };
+    fillCache[k] = v;
+    const keys = Object.keys(fillCache); if (keys.length > 200) delete fillCache[keys[0]];
+    safeLS(() => localStorage.setItem(FILL_KEY, JSON.stringify(fillCache)));
+    setNums(v); fillStatus(`AI estimate${v.serving ? ` for ${v.serving}` : ""}. Check it, then add.`);
+  } catch (e) {
+    if (seq === fillSeq) fillStatus(e instanceof SyntaxError ? "Couldn't read the AI's answer. Type the numbers in." : aiErrorText(e));
+  } finally { if (fillBusy === k) fillBusy = ""; }
+}
+$("#mName").addEventListener("input", () => { clearTimeout(fillT); fillStatus(""); fillT = setTimeout(autofill, 1200); });
+$("#mName").addEventListener("change", () => { clearTimeout(fillT); autofill(); });   // leaving the field, or picking a suggestion
 $("#recent").addEventListener("click", e => {
   const b = e.target.closest("[data-recent]"); if (!b) return;
   const m = renderFuel.recent?.[+b.dataset.recent]; if (!m) return;
