@@ -1041,13 +1041,13 @@ function aiErrorText(e) {
   if (status === 429 || m.includes("quota") || m.includes("resource_exhausted")) {
     if (m.includes("per day") || m.includes("perday")) {
       const h = raw.match(/retry in (?:(\d+)h)?(?:(\d+)m)?/i), hrs = h ? +(h[1] || 0) + (+(h[2] || 0) >= 30 ? 1 : 0) : 0;
-      return `Today's free AI limit is used up (20 estimates a day, shared by everyone on the app). It resets ${hrs ? `in about ${hrs} hour${hrs === 1 ? "" : "s"}` : "tomorrow"}. You can still enter food manually.`;
+      return `Today's free AI estimates are used up on every model. They reset ${hrs ? `in about ${hrs} hour${hrs === 1 ? "" : "s"}` : "tomorrow"}. You can still enter food manually.`;
     }
     return "Too many estimates in a row. Wait a minute and try again.";
   }
   if (m.includes("app check")) return "Firebase App Check is blocking the AI. In Firebase → App Check → APIs, set Firebase AI Logic to Unenforced.";
   if (m.includes("api-not-enabled") || m.includes("requires the firebase ai api") || m.includes("has not been used")) return "AI isn't switched on in Firebase yet (Build → AI Logic → Get started).";
-  if (status === 404 || m.includes("no longer available")) return "The AI model in config.js isn't available anymore. Update aiModel there.";
+  if (status === 404 || m.includes("no longer available")) return "None of the AI models in config.js are available anymore. Update aiModels there.";
   if (status === 401 || status === 403) return "Firebase refused the AI request (permission problem). Check AI Logic and App Check in the Firebase console.";
   if (m.includes("safety") || m.includes("blocked")) return "The AI couldn't estimate that. Try a different photo or description.";
   if (status >= 500) return "Google's AI service is having trouble. Try again in a minute.";
@@ -1255,18 +1255,38 @@ if (cfg?.apiKey) {
   try {
     const app = initializeApp(cfg, "spotme-ai");
     const ai = getAI(app, { backend: new GoogleAIBackend() });
-    const model = getGenerativeModel(ai, {
-      model: cfg.aiModel || "gemini-2.5-flash",
-      generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
-    });
+    // Each model has its own free daily limit, so try them in order and skip any that ran out today.
+    const names = cfg.aiModels?.length ? cfg.aiModels : [cfg.aiModel || "gemini-3.8-flash"];
+    const models = {};
+    const getModel = n => models[n] ||= getGenerativeModel(ai, { model: n, generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
+    const SKIP_KEY = "spotme-ai-skip-v1";
+    const loadSkip = () => { try { return JSON.parse(localStorage.getItem(SKIP_KEY)) || {}; } catch { return {}; } };
+    const saveSkip = s => { try { localStorage.setItem(SKIP_KEY, JSON.stringify(s)); } catch {} };
     const toBase64 = blob => new Promise((ok, bad) => {
       const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = bad; r.readAsDataURL(blob);
     });
     window.spotmeAI = async (prompt, image) => {
       const parts = [prompt];
       if (image) parts.push({ inlineData: { data: await toBase64(image), mimeType: image.type || "image/jpeg" } });
-      const res = await model.generateContent(parts);
-      return res.response.text();
+      const skip = loadSkip(), now = Date.now();
+      const live = names.filter(n => !(skip[n] > now));
+      let lastErr = null, quotaErr = null;
+      for (const n of live.length ? live : names) {
+        try {
+          const res = await getModel(n).generateContent(parts);
+          return res.response.text();
+        } catch (e) {
+          lastErr = e;
+          const msg = String(e?.message || ""), st = +(e?.customErrorData?.status || msg.match(/\[(\d{3})\s*\]/)?.[1] || 0);
+          if (st === 429 && /per ?day/i.test(msg)) {
+            const d = msg.match(/retry in (?:(\d+)h)?(?:(\d+)m)?/i), ms = ((+(d?.[1] || 0)) * 60 + (+(d?.[2] || 0))) * 60000;
+            skip[n] = now + (ms || 6 * 3600e3); saveSkip(skip); quotaErr = e; continue;
+          }
+          if (st === 429 || st === 404 || st >= 500) continue;   // busy, retired or rate-limited: try the next model
+          throw e;
+        }
+      }
+      throw quotaErr || lastErr;
     };
     window.dispatchEvent(new Event("spotme-ai-ready"));
   } catch (e) { console.warn("Spot Me AI unavailable", e); }
