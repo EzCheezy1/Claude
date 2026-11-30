@@ -27,6 +27,14 @@ A home-screen app (PWA) hosted on GitHub Pages, synced through Firebase. Works o
 - **iPhone:** open the app URL in Safari → Share → Add to Home Screen.
 - **Android:** open it in Chrome → ⋮ → Install app.
 
+### Calorie tracker setup (one time)
+
+The **Calories** tab is private to each person: only you can see your food log, stats and weigh-ins.
+
+1. **Rules:** Firestore → Rules → paste the updated `docs/firestore.rules` (keep both of your emails in the crew list) → Publish.
+2. **AI photo estimates:** Firebase console → Build → **AI Logic** → Get started → choose the **Gemini Developer API** (free tier). Manual entry works without this.
+3. If Google retires the model, change `aiModel` in `docs/config.js`.
+
 ## claude.ai version (`index.html`)
 
 The original artifact: https://claude.ai/artifact/QQFpdW6DCtxeUvWf13zmoG. It syncs through the Claude artifact database, which only lets people inside the owner's account write.

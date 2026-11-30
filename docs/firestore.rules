@@ -17,5 +17,14 @@ service cloud.firestore {
       allow read: if crew();
       allow write: if crew() && uid == request.auth.uid;
     }
+
+    // Private calorie tracker: each person's plan, meals and weigh-ins.
+    // Only that person can read or write them, not the rest of the crew.
+    match /users/{uid} {
+      allow read, write: if crew() && uid == request.auth.uid;
+      match /{rest=**} {
+        allow read, write: if crew() && uid == request.auth.uid;
+      }
+    }
   }
 }

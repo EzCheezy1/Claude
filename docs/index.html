@@ -141,7 +141,81 @@ td .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400
 .auth .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .auth .err { color: var(--warn); font-size: 14px; margin: 0 }
 .acct { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin: -10px 0 14px; flex-wrap: wrap }
-input { font-size: 16px } /* stops iOS zooming into fields */
+input, select { font-size: 16px } /* stops iOS zooming into fields */
+
+/* tabs */
+.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 20px; max-width: 100% }
+.tab { border: 0; background: var(--surface); padding: 9px 22px; font-family: var(--display); font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: .02em; display: inline-flex; align-items: center; gap: 8px }
+.tab + .tab { border-left: 1px solid var(--line) }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--surface) }
+.tab svg { width: 13px; height: 13px }
+
+/* ---------- calories ---------- */
+.private { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-left: 4px solid var(--p4); background: var(--surface); border-radius: 4px; padding: 10px 14px; margin-bottom: 20px; font-size: 14px }
+.private svg { width: 16px; height: 16px; flex: none; color: var(--p4) }
+.daynav { display: flex; gap: 6px; align-items: center }
+.daynav input { width: auto; padding: 5px 8px; font-size: 14px }
+.hero { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px }
+.hero .big { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: .9 }
+.hero .of { color: var(--muted); font-size: 15px }
+.hero .left { font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase }
+.hero .left.over { color: var(--warn) }
+.meter { height: 12px; border-radius: 999px; background: var(--sunken); border: 1px solid var(--line); overflow: hidden; margin: 12px 0 16px }
+.meter > span { display: block; height: 100%; background: var(--p4); transition: width .3s }
+.meter.over > span { background: var(--warn) }
+.macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px }
+.macro { background: var(--sunken); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; min-width: 0 }
+.macro b { display: block; font-family: var(--mono); font-size: 18px; font-weight: 500 }
+.macro .mini { height: 4px; border-radius: 2px; background: var(--line); margin-top: 6px; overflow: hidden }
+.macro .mini span { display: block; height: 100%; background: var(--c) }
+.mgroup { margin-top: 12px }
+.mgroup-h { display: flex; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin-bottom: 2px }
+.mgroup-h h3 { font-family: var(--display); font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .02em; margin: 0 }
+.food { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 10px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line) }
+.food:last-child { border-bottom: 0 }
+.food .nm { font-weight: 500; overflow-wrap: anywhere }
+.food .mc { grid-column: 1; font-family: var(--mono); font-size: 12px; color: var(--muted) }
+.food .kc { grid-row: 1 / span 2; grid-column: 2; font-family: var(--mono); text-align: right; white-space: nowrap }
+.food .rm { grid-row: 1 / span 2; grid-column: 3 }
+.ai-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px }
+.drop { border: 2px dashed var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 12px; background: var(--sunken) }
+.drop img { max-height: 240px; border-radius: 4px; object-fit: contain }
+.drop .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center }
+.est { margin-top: 14px; border: 1px solid var(--line); border-left: 4px solid var(--p2); border-radius: 4px; padding: 12px; background: var(--sunken) }
+.est-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 84px; gap: 6px 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line) }
+.est-row:last-of-type { border-bottom: 0 }
+.est-row input:not([type=checkbox]) { background: var(--surface) }
+.est-row .kc input { text-align: right; font-family: var(--mono) }
+.est-row .pcf { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.est-row .pcf label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted) }
+.est-row .pcf input { font-family: var(--mono); padding: 5px 6px; text-align: center }
+.est-row.off { opacity: .45 }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); margin: 0 }
+.mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px }
+@media (max-width: 480px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.mgrid input { font-family: var(--mono) }
+.recent { margin-top: 14px }
+.recent .chips { margin-top: 6px }
+.goalrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end }
+@media (max-width: 420px) { .goalrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .goalrow .btn { grid-column: 1 / -1 } }
+.goalrow input { font-family: var(--mono) }
+.wk .bar-v { fill: var(--muted); font: 11px var(--mono) }
+.plan-hero { display: flex; align-items: baseline; gap: 8px }
+.plan-hero .big { font-family: var(--display); font-weight: 800; font-size: 54px; line-height: .9 }
+.plan-hero .of { color: var(--muted) }
+.plan-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: 13px }
+.plan-facts div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 4px 0 }
+.plan-facts b { font-family: var(--mono); font-weight: 500; text-align: right }
+@media (max-width: 420px) { .plan-facts { grid-template-columns: minmax(0, 1fr) } }
+.warnbox { margin-top: 12px; border-left: 4px solid var(--p3); background: var(--sunken); padding: 8px 12px; font-size: 13px; border-radius: 4px }
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.pgrid .wide { grid-column: 1 / -1 }
+.pgrid input { font-family: var(--mono) }
+.hrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.wrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px }
+.wrow input { font-family: var(--mono) }
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; vertical-align: -1px; margin-right: 6px }
+@media (prefers-reduced-motion: no-preference) { .spin { animation: sp .8s linear infinite } @keyframes sp { to { transform: rotate(360deg) } } }
 </style>
 </head>
 <body>
@@ -156,6 +230,13 @@ input { font-size: 16px } /* stops iOS zooming into fields */
   </header>
 
   <div class="acct" id="acct" hidden><span id="acctEmail"></span><button class="link" type="button" id="signOut">Sign out</button></div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" id="tabLifts" aria-selected="true" aria-controls="viewLifts" data-tab="lifts">Lifts</button>
+    <button class="tab" role="tab" id="tabFuel" aria-selected="false" aria-controls="viewFuel" data-tab="fuel">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Calories</button>
+  </div>
+
   <div id="banner" class="banner" hidden></div>
 
   <section class="card auth" id="auth" hidden>
@@ -175,6 +256,7 @@ input { font-size: 16px } /* stops iOS zooming into fields */
     </form>
   </section>
 
+  <div id="viewLifts" role="tabpanel" aria-labelledby="tabLifts">
   <section class="card" id="onboard" hidden style="margin-bottom:24px">
     <div class="sec-head"><h2>Who's lifting?</h2></div>
     <form class="onboard" id="nickForm">
@@ -229,9 +311,162 @@ input { font-size: 16px } /* stops iOS zooming into fields */
       </section>
     </div>
   </div>
+  </div>
+
+  <!-- ================= CALORIES (private to each person) ================= -->
+  <div id="viewFuel" role="tabpanel" aria-labelledby="tabFuel" hidden>
+    <div class="private">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <span id="privNote">Private. Only you can see your food log, stats and weigh-ins. Your training partner can't.</span>
+    </div>
+
+    <div id="fuelGate" class="empty"><span class="spin"></span>Loading your food log…</div>
+
+    <div class="grid" id="fuelMain" hidden>
+      <div class="col">
+        <section class="card">
+          <div class="sec-head">
+            <h2 id="dayTitle">Today</h2>
+            <div class="daynav">
+              <button class="btn ghost small" type="button" id="dayPrev" aria-label="Previous day">‹</button>
+              <input type="date" id="fDay" aria-label="Day">
+              <button class="btn ghost small" type="button" id="dayNext" aria-label="Next day">›</button>
+            </div>
+          </div>
+          <div class="hero">
+            <div><span class="big" id="kEaten">0</span> <span class="of">/ <span class="num" id="kGoal">0</span> kcal</span></div>
+            <div class="left" id="kLeft"></div>
+          </div>
+          <div class="meter" id="kMeter"><span id="kBar" style="width:0"></span></div>
+          <div class="macros" id="macros"></div>
+          <div id="mealList"></div>
+        </section>
+
+        <section class="card">
+          <div class="sec-head">
+            <h2>Add food</h2>
+            <div class="chips" id="modeChips">
+              <button class="chip" type="button" data-mode="photo" aria-pressed="true">Snap a meal</button>
+              <button class="chip" type="button" data-mode="manual" aria-pressed="false">Enter manually</button>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:12px;max-width:220px">
+            <label class="label" for="fMeal">Meal</label>
+            <select id="fMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+          </div>
+
+          <div id="modePhoto">
+            <input type="file" id="photoIn" accept="image/*" hidden>
+            <div class="drop" id="drop">
+              <img id="photoPrev" alt="Your meal" hidden>
+              <div class="muted" id="dropHint">Take a picture of your plate and AI will estimate the calories and macros.</div>
+              <div class="acts">
+                <button class="btn" type="button" id="pickPhoto">Take or choose photo</button>
+                <button class="btn ghost" type="button" id="clearPhoto" hidden>Remove photo</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="aiNote">Details for the AI (optional)</label>
+              <input id="aiNote" maxlength="300" placeholder="e.g. about 2 cups of rice, chicken cooked in butter" autocomplete="off">
+            </div>
+            <div class="form-actions" style="align-items:center">
+              <span class="muted" id="aiStatus" style="font-size:13px">You can also skip the photo and just describe what you ate.</span>
+              <span style="display:flex;gap:8px"><button class="btn" type="button" id="aiGo">Estimate calories</button></span>
+            </div>
+            <div id="aiResult"></div>
+          </div>
+
+          <form id="modeManual" hidden autocomplete="off">
+            <div class="field"><label class="label" for="mName">Food</label>
+              <input id="mName" maxlength="80" placeholder="e.g. Greek yogurt, 1 cup" required list="foodNames"></div>
+            <div class="mgrid">
+              <div class="field"><label class="label" for="mKcal">Calories</label><input id="mKcal" inputmode="numeric" placeholder="kcal" required></div>
+              <div class="field"><label class="label" for="mP">Protein g</label><input id="mP" inputmode="decimal" placeholder="0"></div>
+              <div class="field"><label class="label" for="mC">Carbs g</label><input id="mC" inputmode="decimal" placeholder="0"></div>
+              <div class="field"><label class="label" for="mF">Fat g</label><input id="mF" inputmode="decimal" placeholder="0"></div>
+            </div>
+            <div class="form-actions">
+              <button class="link" type="reset">Clear</button>
+              <button class="btn" type="submit" id="mAdd">Add to log</button>
+            </div>
+            <div class="recent" id="recentWrap" hidden>
+              <span class="label">Eat it again</span>
+              <div class="chips" id="recent"></div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" id="planCard">
+          <div class="sec-head">
+            <h2>Your plan</h2>
+            <div class="chips" id="planMode">
+              <button class="chip" type="button" data-pmode="auto" aria-pressed="true">Auto</button>
+              <button class="chip" type="button" data-pmode="manual" aria-pressed="false">Custom</button>
+            </div>
+          </div>
+          <div id="planView" hidden>
+            <div class="plan-hero"><span class="big num" id="tKcal">0</span><span class="of">kcal / day</span></div>
+            <div class="muted" id="tWhy" style="font-size:13px"></div>
+            <div class="macros" id="tMacros" style="margin:14px 0 10px"></div>
+            <div class="plan-facts" id="tFacts"></div>
+            <div class="warnbox" id="tWarn" hidden></div>
+            <div class="form-actions"><span></span><button class="btn ghost small" type="button" id="editPlan">Edit my stats</button></div>
+          </div>
+          <form id="planForm" hidden autocomplete="off">
+            <p class="muted" style="margin:0 0 12px;font-size:13px">Your stats stay private. Targets update automatically each time you log a new weight.</p>
+            <div class="pgrid">
+              <div class="field"><label class="label" for="pSex">Sex</label><select id="pSex"><option value="m">Male</option><option value="f">Female</option></select></div>
+              <div class="field"><label class="label" for="pAge">Age</label><input id="pAge" inputmode="numeric" placeholder="yrs" required></div>
+              <div class="field"><label class="label" for="pFt">Height</label>
+                <div class="hrow"><input id="pFt" inputmode="numeric" placeholder="ft" required aria-label="Feet"><input id="pIn" inputmode="numeric" placeholder="in" aria-label="Inches"></div></div>
+              <div class="field"><label class="label" for="pLb">Weight lb</label><input id="pLb" inputmode="decimal" placeholder="lb" required></div>
+              <div class="field"><label class="label" for="pGoal">Goal weight lb</label><input id="pGoal" inputmode="decimal" placeholder="optional"></div>
+              <div class="field"><label class="label" for="pRate">Goal</label>
+                <select id="pRate">
+                  <option value="-2">Lose 2 lb / week</option><option value="-1.5">Lose 1.5 lb / week</option>
+                  <option value="-1" selected>Lose 1 lb / week</option><option value="-0.5">Lose 0.5 lb / week</option>
+                  <option value="0">Maintain weight</option><option value="0.5">Gain 0.5 lb / week (lean bulk)</option><option value="1">Gain 1 lb / week</option>
+                </select></div>
+              <div class="field wide"><label class="label" for="pAct">Activity</label>
+                <select id="pAct">
+                  <option value="1.2">Sedentary: desk job, little exercise</option>
+                  <option value="1.375">Light: training 1–3 days a week</option>
+                  <option value="1.55" selected>Moderate: training 3–5 days a week</option>
+                  <option value="1.725">Very active: hard training 6–7 days a week</option>
+                  <option value="1.9">Athlete: training twice a day or physical job</option>
+                </select></div>
+            </div>
+            <div class="form-actions"><button class="link" type="button" id="cancelPlan">Cancel</button><button class="btn" type="submit">Calculate my plan</button></div>
+          </form>
+          <form class="goalrow" id="goalForm" hidden>
+            <div class="field"><label class="label" for="gKcal">Calories</label><input id="gKcal" inputmode="numeric" required></div>
+            <div class="field"><label class="label" for="gP">Protein g</label><input id="gP" inputmode="numeric"></div>
+            <button class="btn" type="submit">Save</button>
+          </form>
+        </section>
+
+        <section class="card chart">
+          <div class="sec-head"><h2>Weigh-ins</h2><span class="label" id="wDelta"></span></div>
+          <form class="wrow" id="weighForm" autocomplete="off">
+            <input id="wLb" inputmode="decimal" placeholder="Today's weight, lb" aria-label="Today's weight in pounds" required>
+            <button class="btn" type="submit">Log weight</button>
+          </form>
+          <div id="weightChart" style="margin-top:12px"></div>
+        </section>
+
+        <section class="card chart wk">
+          <div class="sec-head"><h2>Last 7 days</h2><span class="label" id="wkAvg"></span></div>
+          <div id="weekChart"></div>
+        </section>
+      </div>
+    </div>
+  </div>
 </div>
 
 <datalist id="exNames"></datalist>
+<datalist id="foodNames"></datalist>
 <datalist id="titleList"><option value="Push"><option value="Pull"><option value="Legs"><option value="Upper"><option value="Lower"><option value="Full body"><option value="Arms"></datalist>
 <div class="toast" id="toast" hidden></div>
 
@@ -291,6 +526,7 @@ async function connect() {
       unsubs.forEach(f => f()); unsubs = [];
       state.lifters = {}; state.workouts = []; $("#banner").hidden = true;
       $("#acct").hidden = !u; $("#acctEmail").textContent = u?.email || "";
+      resetFuel();
       if (!u) { state.mode = "signedout"; state.me = null; state.canWrite = false; render(); return; }
       state.mode = "shared"; state.me = u.uid; state.canWrite = true;
       const onErr = e => {
@@ -302,7 +538,8 @@ async function connect() {
         fs.collection("lifters").onSnapshot(s => { state.lifters = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); render(); }, onErr),
         fs.collection("workouts").orderBy("date", "desc").limit(1000).onSnapshot(s => {
           state.workouts = s.docs.map(d => ({ id: d.id, ...d.data() })); render();
-        }, onErr));
+        }, onErr),
+        ...fuelFirebase(fs, u.uid));
       render();
     });
     api = {
@@ -331,6 +568,7 @@ async function connect() {
       setNick: async n => { const d = load(); d.lifters.local = { nick: n, joined: Date.now() }; persist(d); },
     };
     showBanner("Sync isn't set up yet, so workouts save on this phone only.");
+    fuelLocal();
   }
   render();
 }
@@ -369,6 +607,11 @@ function render() {
   const needsNick = state.mode !== "loading" && state.canWrite && state.me && !state.lifters[state.me];
   $("#onboard").hidden = !needsNick;
   $("#auth").hidden = state.mode !== "signedout";
+  const signedOut = state.mode === "signedout";
+  $("#tabs").hidden = signedOut;
+  $("#viewFuel").hidden = signedOut || tab !== "fuel";
+  $("#viewLifts").hidden = !signedOut && tab !== "lifts";
+  $("#lifters").hidden = !signedOut && tab !== "lifts";
   $("#logCard").hidden = !state.canWrite || state.mode === "loading";
   $("#openLog").disabled = needsNick;
 
@@ -525,9 +768,497 @@ $("#nickForm").addEventListener("submit", async e => {
   catch { state.canWrite = false; showBanner("Your email isn't on this log's crew list yet. Ask whoever set up Spot Me to add it, then reopen the app."); render(); }
 });
 
-render();
+/* =====================================================================
+   CALORIES — private per person. Firestore paths:
+     users/{uid}               plan + stats
+     users/{uid}/meals/{id}    food entries
+     users/{uid}/weights/{date} weigh-ins
+   firestore.rules lets only that signed-in user read or write them.
+   ===================================================================== */
+const FUEL_KEY = "spotme-fuel-v1", TAB_KEY = "spotme-tab-v1", MEALS = ["Breakfast", "Lunch", "Dinner", "Snack"];
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const shiftDay = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+const numIn = (v, max) => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.round(n))) : 0; };
+
+let tab = safeLS(() => localStorage.getItem(TAB_KEY)) === "fuel" ? "fuel" : "lifts";
+const fuel = { status: "loading", meals: [], plan: {}, weights: [], day: today(), api: null,
+  ai: null, mode: "photo", photo: null, photoURL: null, est: null, busy: false,
+  uiMode: null, editingPlan: false, formFilled: false };
+
+function showTab(t) {
+  tab = t; safeLS(() => localStorage.setItem(TAB_KEY, t));
+  $("#tabLifts").setAttribute("aria-selected", t === "lifts");
+  $("#tabFuel").setAttribute("aria-selected", t === "fuel");
+  $("header.top .sub").textContent = t === "lifts" ? "Shared lift log. Every set, every PR, both of you." : "Your private food log. Type it in or snap a photo.";
+  render(); renderFuel();
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
+
+// Old saves were just {kcal, protein}: treat those as a custom plan.
+const normPlan = d => (!d ? {} : d.mode ? { ...d } : (d.kcal ? { mode: "manual", kcal: +d.kcal, protein: +d.protein || 0 } : { ...d }));
+// Firestore queues writes while offline, so never block the screen on the server; just report failures.
+const fuelWriteErr = e => toast(e?.code === "permission-denied"
+  ? "Couldn't save: the Firebase rules haven't been updated for calorie tracking yet."
+  : "Couldn't save that. Try again.");
+
+function resetFuel() {
+  Object.assign(fuel, { status: "loading", meals: [], plan: {}, weights: [], est: null, editingPlan: false, uiMode: null, formFilled: false });
+  renderFuel();
+}
+function fuelFirebase(fs, uid) {
+  const base = fs.doc("users/" + uid), col = base.collection("meals"), wcol = base.collection("weights");
+  const err = e => { fuel.status = e?.code === "permission-denied" ? "rules" : "error"; renderFuel(); };
+  fuel.api = {
+    add: m => col.add(m),
+    remove: id => col.doc(id).delete(),
+    setPlan: p => base.set(p),
+    logWeight: (date, lb) => wcol.doc(date).set({ date, lb, createdAt: Date.now() }),
+  };
+  return [
+    base.onSnapshot(s => { fuel.plan = s.exists ? normPlan(s.data()) : {}; renderFuel(); }, err),
+    col.orderBy("date", "desc").limit(1000).onSnapshot(s => {
+      fuel.meals = s.docs.map(d => ({ id: d.id, ...d.data() })); fuel.status = "ready"; renderFuel();
+    }, err),
+    wcol.orderBy("date", "asc").limit(1000).onSnapshot(s => {
+      fuel.weights = s.docs.map(d => d.data()).filter(w => w.date && +w.lb > 0); renderFuel();
+    }, err),
+  ];
+}
+function fuelLocal() {
+  const load = () => safeLS(() => JSON.parse(localStorage.getItem(FUEL_KEY))) || { meals: [] };
+  const apply = d => { fuel.meals = d.meals || []; fuel.plan = normPlan(d.plan); fuel.weights = (d.weights || []).slice().sort((a, b) => a.date.localeCompare(b.date)); };
+  const persist = d => { safeLS(() => localStorage.setItem(FUEL_KEY, JSON.stringify(d))); apply(d); renderFuel(); };
+  apply(load()); fuel.status = "ready";
+  fuel.api = {
+    add: async m => { const d = load(); d.meals = d.meals || []; d.meals.push({ id: "m" + Date.now() + Math.random().toString(36).slice(2, 6), ...m }); persist(d); },
+    remove: async id => { const d = load(); d.meals = (d.meals || []).filter(m => m.id !== id); persist(d); },
+    setPlan: async p => { const d = load(); d.plan = p; persist(d); },
+    logWeight: async (date, lb) => { const d = load(); d.weights = (d.weights || []).filter(w => w.date !== date); d.weights.push({ date, lb, createdAt: Date.now() }); persist(d); },
+  };
+  $("#privNote").textContent = "Saved on this phone only until sync is set up.";
+  renderFuel();
+}
+
+/* ---------- plan math (Mifflin-St Jeor) ---------- */
+const latestWeight = () => { const w = fuel.weights[fuel.weights.length - 1]; return w ? +w.lb : 0; };
+const planReady = (P, w) => P.sex && +P.age >= 13 && +P.ft >= 3 && w >= 60 && +P.act > 1;
+function targets() {
+  const P = fuel.plan || {}, w = latestWeight() || +P.lb || 0;
+  if (P.mode !== "manual" && planReady(P, w)) {
+    const kg = w * 0.453592, cm = (+P.ft * 12 + (+P.inch || 0)) * 2.54, age = +P.age, rate = +P.rate || 0;
+    const bmr = 10 * kg + 6.25 * cm - 5 * age + (P.sex === "f" ? -161 : 5);
+    const tdee = bmr * +P.act;
+    const floor = P.sex === "f" ? 1200 : 1500;
+    let kcal = tdee + rate * 500;            // 1 lb ≈ 3,500 kcal → 500 kcal/day per lb/week
+    const floored = kcal < floor; if (floored) kcal = floor;
+    kcal = Math.round(kcal / 10) * 10;
+    const goalLb = +P.goalLb || 0;
+    // Protein: ~1 g per lb on a cut (keyed to goal weight if far above it), ~0.85 g/lb otherwise.
+    const refLb = rate < 0 && goalLb && goalLb < w ? Math.max(goalLb, w * 0.8) : w;
+    const protein = Math.round(refLb * (rate < 0 ? 1 : 0.85));
+    const fat = Math.round(Math.max(kcal * 0.25 / 9, w * 0.3));
+    const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    let weeks = null, mismatch = false;
+    if (goalLb && Math.abs(goalLb - w) >= 0.5) {
+      const need = goalLb - w, eff = (kcal - tdee) / 500;   // real lb/week at this target
+      if (rate !== 0 && Math.sign(rate) === Math.sign(need)) { if (Math.sign(eff) === Math.sign(need) && Math.abs(eff) > 0.05) weeks = Math.abs(need) / Math.abs(eff); }
+      else mismatch = true;
+    }
+    return { auto: true, kcal, protein, carbs, fat, bmr: Math.round(bmr), tdee: Math.round(tdee), floored, floor, w, rate, goalLb, weeks, mismatch };
+  }
+  return { auto: false, kcal: +P.kcal || 2500, protein: +P.protein || 0, carbs: 0, fat: 0 };
+}
+
+const dayTotals = day => fuel.meals.filter(m => m.date === day).reduce((a, m) => {
+  a.kcal += +m.kcal || 0; a.p += +m.p || 0; a.c += +m.c || 0; a.f += +m.f || 0; return a;
+}, { kcal: 0, p: 0, c: 0, f: 0 });
+function defaultMeal() { const h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h >= 17 && h < 21 ? "Dinner" : "Snack"; }
+
+function renderFuel() {
+  if (tab !== "fuel" || state.mode === "signedout") return;
+  const gate = $("#fuelGate"), main = $("#fuelMain"), ready = fuel.status === "ready";
+  gate.hidden = ready; main.hidden = !ready;
+  if (!ready) {
+    gate.innerHTML = fuel.status === "loading" ? `<span class="spin"></span>Loading your food log…`
+      : fuel.status === "rules" ? `<strong>One setup step left</strong>Calorie tracking needs the updated Firebase rules. Paste the new firestore.rules into Firebase → Firestore → Rules and publish, then reopen the app.`
+      : `<strong>Couldn't load your log</strong>Reopen the app to try again.`;
+    return;
+  }
+  const day = fuel.day, t = dayTotals(day), T = targets(), goal = T.kcal, pGoal = T.protein;
+  $("#dayTitle").textContent = day === today() ? "Today" : day === shiftDay(today(), -1) ? "Yesterday" : fmtDate(day);
+  $("#fDay").value = day; $("#fDay").max = today();
+  $("#dayNext").disabled = day >= today();
+  const kc = Math.round(t.kcal), left = goal - kc;
+  $("#kEaten").textContent = kc.toLocaleString();
+  $("#kGoal").textContent = goal.toLocaleString();
+  const lf = $("#kLeft"); lf.textContent = goal ? (left >= 0 ? `${left.toLocaleString()} left` : `${(-left).toLocaleString()} over`) : ""; lf.classList.toggle("over", left < 0);
+  $("#kMeter").classList.toggle("over", left < 0);
+  $("#kBar").style.width = (goal ? Math.min(100, kc / goal * 100) : 0) + "%";
+
+  const mac = [["Protein", t.p, pGoal, "var(--p2)"], ["Carbs", t.c, T.carbs, "var(--p3)"], ["Fat", t.f, T.fat, "var(--p1)"]];
+  const totalG = t.p + t.c + t.f || 1;
+  $("#macros").innerHTML = mac.map(([n, v, g, c]) => `<div class="macro"><span class="label">${n}</span><b>${Math.round(v)}<span class="muted" style="font-size:13px">${g ? ` / ${g}` : ""} g</span></b>
+    <div class="mini"><span style="--c:${c};width:${g ? Math.min(100, v / g * 100) : v / totalG * 100}%"></span></div></div>`).join("");
+
+  const items = fuel.meals.filter(m => m.date === day).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  $("#mealList").innerHTML = items.length ? MEALS.map(meal => {
+    const rows = items.filter(m => (MEALS.includes(m.meal) ? m.meal : "Snack") === meal);
+    if (!rows.length) return "";
+    const sum = rows.reduce((a, m) => a + (+m.kcal || 0), 0);
+    return `<div class="mgroup"><div class="mgroup-h"><h3>${meal}</h3><span class="num muted">${Math.round(sum)} kcal</span></div>${rows.map(m => `
+      <div class="food"><span class="nm">${esc(m.name)}${m.src === "ai" ? '<span class="ai-tag">AI</span>' : ""}</span>
+        <span class="mc">P ${Math.round(+m.p || 0)} · C ${Math.round(+m.c || 0)} · F ${Math.round(+m.f || 0)}</span>
+        <span class="kc">${Math.round(+m.kcal || 0)}</span>
+        <button class="link danger rm" type="button" data-fdel="${esc(m.id)}" aria-label="Delete ${esc(m.name)}">✕</button></div>`).join("")}</div>`;
+  }).join("") : `<div class="empty"><strong>Nothing logged</strong>${day === today() ? "Snap your next meal or type it in below." : "No food logged on this day."}</div>`;
+
+  renderPlan(T);
+  $("#weightChart").innerHTML = drawWeights();
+
+  // recent foods
+  const seen = new Map();
+  for (const m of [...fuel.meals].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))) { const k = key(m.name); if (k && !seen.has(k)) seen.set(k, m); }
+  const recent = [...seen.values()].slice(0, 10);
+  $("#recentWrap").hidden = !recent.length;
+  $("#recent").innerHTML = recent.map((m, i) => `<button class="chip" type="button" data-recent="${i}">${esc(m.name)} <span class="num muted">${Math.round(+m.kcal || 0)}</span></button>`).join("");
+  renderFuel.recent = recent;
+  $("#foodNames").innerHTML = [...seen.values()].slice(0, 60).map(m => `<option value="${esc(m.name)}">`).join("");
+
+  // add-food modes
+  const aiOK = !!fuel.ai;
+  $("#modeChips").hidden = !aiOK;
+  if (!aiOK) fuel.mode = "manual";
+  $("#modeChips").querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === fuel.mode));
+  $("#modePhoto").hidden = fuel.mode !== "photo";
+  $("#modeManual").hidden = fuel.mode !== "manual";
+  $("#pickPhoto").hidden = !!fuel.photo;
+  $("#clearPhoto").hidden = !fuel.photo;
+  $("#dropHint").hidden = !!fuel.photo;
+
+  $("#weekChart").innerHTML = drawWeek(T.kcal);
+}
+
+function drawWeek(goal) {
+  const end = fuel.day, days = Array.from({ length: 7 }, (_, i) => shiftDay(end, i - 6));
+  const vals = days.map(d => Math.round(dayTotals(d).kcal));
+  const logged = vals.filter(v => v > 0);
+  $("#wkAvg").textContent = logged.length ? `avg ${Math.round(logged.reduce((a, b) => a + b, 0) / logged.length).toLocaleString()} kcal` : "kcal";
+  if (!logged.length) return `<div class="empty"><strong>No week yet</strong>Log a few days and you'll see how you stack up against your goal.</div>`;
+  const W = Math.round(Math.min(640, Math.max(300, $("#weekChart").clientWidth || 640))), H = 200, L = 8, R = 8, T = 22, B = 26;
+  const top = Math.max(goal, ...vals) * 1.12 || 1;
+  const slot = (W - L - R) / 7, bw = Math.min(46, slot * .62);
+  const y = v => T + (1 - v / top) * (H - T - B);
+  let g = "";
+  days.forEach((d, i) => {
+    const v = vals[i], x = L + slot * i + (slot - bw) / 2, over = goal && v > goal;
+    const fill = v ? (over ? "var(--warn)" : "var(--p4)") : "var(--line)";
+    const h = v ? Math.max(2, (H - B) - y(v)) : 2;
+    g += `<rect x="${x.toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"${d === fuel.day ? ' stroke="var(--ink)" stroke-width="2"' : ""}><title>${fmtDate(d)}: ${v} kcal</title></rect>`;
+    if (v) g += `<text class="bar-v" x="${(x + bw / 2).toFixed(1)}" y="${(H - B - h - 5).toFixed(1)}" text-anchor="middle">${v >= 1000 ? (v / 1000).toFixed(1) + "k" : v}</text>`;
+    g += `<text class="axis" x="${(x + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle"${d === fuel.day ? ' style="font-weight:700;fill:var(--ink)"' : ""}>${new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" })}</text>`;
+  });
+  if (goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="axis" x="${W - R}" y="${(y(goal) - 5).toFixed(1)}" text-anchor="end">goal ${goal}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories per day for the last 7 days">${g}</svg>`;
+}
+
+/* ---- day + log events ---- */
+$("#dayPrev").onclick = () => { fuel.day = shiftDay(fuel.day, -1); renderFuel(); };
+$("#dayNext").onclick = () => { if (fuel.day < today()) { fuel.day = shiftDay(fuel.day, 1); renderFuel(); } };
+$("#fDay").onchange = e => { const v = e.target.value; if (v) { fuel.day = v > today() ? today() : v; renderFuel(); } };
+$("#fMeal").value = defaultMeal();
+$("#modeChips").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { fuel.mode = b.dataset.mode; renderFuel(); } });
+$("#mealList").addEventListener("click", e => {
+  const b = e.target.closest("[data-fdel]"); if (!b) return;
+  if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Tap again to delete"; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "✕"; } }, 3000); return; }
+  fuel.api.remove(b.dataset.fdel).catch(fuelWriteErr); toast("Removed");
+});
+
+function addEntries(list, src) {
+  const meal = $("#fMeal").value, date = fuel.day, now = Date.now();
+  let total = 0;
+  list.forEach((it, n) => {
+    fuel.api.add({ date, meal, name: it.name, kcal: it.kcal, p: it.p, c: it.c, f: it.f, src, createdAt: now + n }).catch(fuelWriteErr);
+    total += it.kcal;
+  });
+  return { n: list.length, total };
+}
+
+/* manual entry */
+$("#modeManual").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#mName").value.trim().replace(/\s+/g, " ").slice(0, 80);
+  if (!name) return toast("Name the food.");
+  if (!$("#mKcal").value.trim()) return toast("Enter the calories.");
+  const kcal = numIn($("#mKcal").value, 10000);
+  addEntries([{ name, kcal, p: numIn($("#mP").value, 1000), c: numIn($("#mC").value, 1000), f: numIn($("#mF").value, 1000) }], "manual");
+  e.target.reset(); toast(`Added ${name} · ${kcal} kcal`);
+});
+$("#recent").addEventListener("click", e => {
+  const b = e.target.closest("[data-recent]"); if (!b) return;
+  const m = renderFuel.recent?.[+b.dataset.recent]; if (!m) return;
+  $("#mName").value = m.name; $("#mKcal").value = Math.round(+m.kcal || 0);
+  $("#mP").value = Math.round(+m.p || 0); $("#mC").value = Math.round(+m.c || 0); $("#mF").value = Math.round(+m.f || 0);
+  $("#mKcal").focus();
+});
+
+/* photo + AI */
+// Phone photos are huge; shrink to ~1280px JPEG before sending.
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), "image/jpeg", 0.85));
+  } catch { return file; }
+}
+function setPhoto(file) {
+  if (fuel.photoURL) URL.revokeObjectURL(fuel.photoURL);
+  fuel.photo = file || null; fuel.photoURL = file ? URL.createObjectURL(file) : null;
+  const img = $("#photoPrev"); img.hidden = !file; if (file) img.src = fuel.photoURL; else img.removeAttribute("src");
+  renderFuel();
+}
+$("#pickPhoto").onclick = () => $("#photoIn").click();
+$("#clearPhoto").onclick = () => { setPhoto(null); $("#photoIn").value = ""; };
+$("#photoIn").onchange = e => { const f = e.target.files?.[0]; if (f) { if (!f.type.startsWith("image/")) return toast("Pick a photo."); setPhoto(f); } };
+
+function aiBusy(on, msg) {
+  fuel.busy = on; $("#aiGo").disabled = on;
+  $("#aiStatus").innerHTML = on ? `<span class="spin"></span>${esc(msg)}` : esc(msg || "");
+}
+function parseJSON(text) {
+  const s = String(text || "").replace(/```(?:json)?/gi, "");
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  return JSON.parse(a >= 0 && b > a ? s.slice(a, b + 1) : s);
+}
+function aiErrorText(e) {
+  const m = String(e?.message || e || "").toLowerCase();
+  if (navigator.onLine === false) return "No signal. Enter it manually or try again when you're online.";
+  if (m.includes("api-not-enabled") || m.includes("has not been used") || m.includes("ai logic") || m.includes("firebasevertexai")) return "AI isn't switched on in Firebase yet (Build → AI Logic → Get started).";
+  if (m.includes("not found") || m.includes("404")) return "The AI model name in config.js isn't available anymore. Update aiModel there.";
+  if (m.includes("quota") || m.includes("429") || m.includes("rate")) return "Too many estimates right now. Wait a bit and try again.";
+  if (m.includes("safety") || m.includes("blocked")) return "The AI couldn't estimate that. Try a different photo or description.";
+  return "Couldn't get an estimate. Try again.";
+}
+$("#aiGo").onclick = async () => {
+  if (!fuel.ai || fuel.busy) return;
+  const note = $("#aiNote").value.trim().slice(0, 300);
+  if (!fuel.photo && !note) return toast("Add a photo or describe what you ate.");
+  const prompt = `You estimate nutrition for a personal calorie log.${fuel.photo ? " The attached photo shows the person's meal." : ""}${note ? ` The person describes it as: "${note.replace(/"/g, "'")}"` : ""}
+
+List each distinct food or drink, with a realistic portion size in the name, and estimate calories (kcal) and grams of protein (p), carbohydrate (c) and fat (f) for that portion. Use the description to correct portions and account for hidden ingredients such as cooking oil, butter, sauces and dressings. Round kcal to the nearest 5 and grams to whole numbers.
+
+Reply with only JSON in exactly this shape:
+{"items":[{"name":"Grilled chicken breast, ~6 oz","kcal":280,"p":52,"c":0,"f":6}],"note":"one short sentence on what is most uncertain"}
+If there is no food or drink, reply {"items":[],"note":"<why>"}.`;
+  aiBusy(true, fuel.photo ? "Looking at your plate…" : "Estimating…");
+  $("#aiResult").innerHTML = "";
+  try {
+    const img = fuel.photo ? await shrink(fuel.photo) : null;
+    const r = parseJSON(await fuel.ai(prompt, img));
+    const items = (Array.isArray(r?.items) ? r.items : []).slice(0, 20).map(it => ({
+      on: true, name: String(it?.name ?? "Food").replace(/\s+/g, " ").trim().slice(0, 80) || "Food",
+      kcal: numIn(it?.kcal, 10000), p: numIn(it?.p, 1000), c: numIn(it?.c, 1000), f: numIn(it?.f, 1000),
+    }));
+    fuel.est = { items, note: String(r?.note ?? "").slice(0, 240) };
+    aiBusy(false, items.length ? "Check the numbers, then add." : "");
+    drawEst();
+  } catch (e) {
+    console.warn("AI estimate failed", e);
+    aiBusy(false, e instanceof SyntaxError ? "The estimate came back garbled. Try again." : aiErrorText(e));
+  }
+};
+function drawEst() {
+  const est = fuel.est, box = $("#aiResult");
+  if (!est) { box.innerHTML = ""; return; }
+  if (!est.items.length) { box.innerHTML = `<div class="est"><b>No food found.</b> <span class="muted">${esc(est.note)}</span></div>`; return; }
+  const on = est.items.filter(i => i.on), tot = on.reduce((a, i) => a + i.kcal, 0);
+  box.innerHTML = `<div class="est">
+    <div class="sec-head" style="margin-bottom:4px"><h2 style="font-size:20px">AI estimate</h2><span class="num"><b id="estTot">${tot}</b> kcal</span></div>
+    ${est.items.map((it, i) => `<div class="est-row${it.on ? "" : " off"}" data-i="${i}">
+      <input type="checkbox" data-k="on" ${it.on ? "checked" : ""} aria-label="Include ${esc(it.name)}">
+      <input data-k="name" value="${esc(it.name)}" aria-label="Food name">
+      <span class="kc"><input data-k="kcal" inputmode="numeric" value="${it.kcal}" aria-label="Calories"></span>
+      <div class="pcf">${["p", "c", "f"].map(k => `<label>${k.toUpperCase()}<input data-k="${k}" inputmode="numeric" value="${it[k]}" aria-label="${{ p: "Protein", c: "Carbs", f: "Fat" }[k]} grams"></label>`).join("")}</div>
+    </div>`).join("")}
+    ${est.note ? `<p class="muted" style="font-size:13px;margin:8px 0 0">${esc(est.note)}</p>` : ""}
+    <div class="form-actions"><button class="link" type="button" id="estDiscard">Discard</button><button class="btn" type="button" id="estAdd">Add ${on.length} to ${esc($("#fMeal").value)}</button></div>
+  </div>`;
+}
+$("#aiResult").addEventListener("input", e => {
+  const row = e.target.closest("[data-i]"), k = e.target.dataset.k; if (!row || !k || !fuel.est) return;
+  const it = fuel.est.items[+row.dataset.i];
+  if (k === "on") { it.on = e.target.checked; drawEst(); return; }
+  if (k === "name") it.name = e.target.value.slice(0, 80); else it[k] = numIn(e.target.value, k === "kcal" ? 10000 : 1000);
+  const t = $("#estTot"); if (t) t.textContent = fuel.est.items.filter(i => i.on).reduce((a, i) => a + i.kcal, 0);
+});
+$("#fMeal").addEventListener("change", () => { if (fuel.est) drawEst(); });
+$("#aiResult").addEventListener("click", e => {
+  if (e.target.id === "estDiscard") { fuel.est = null; drawEst(); aiBusy(false, ""); return; }
+  if (e.target.id !== "estAdd" || !fuel.est) return;
+  const list = fuel.est.items.filter(i => i.on).map(i => ({ ...i, name: i.name.trim() || "Food" }));
+  if (!list.length) return toast("Tick at least one item to add.");
+  const { n, total } = addEntries(list, "ai");
+  fuel.est = null; drawEst(); setPhoto(null); $("#photoIn").value = ""; $("#aiNote").value = ""; aiBusy(false, "");
+  toast(`Added ${n} item${n > 1 ? "s" : ""} · ${total} kcal`);
+});
+// The AI helper loads as a separate module (see the bottom of the page) and announces itself.
+function hookAI() { if (window.spotmeAI) { fuel.ai = window.spotmeAI; fuel.mode = "photo"; renderFuel(); } }
+window.addEventListener("spotme-ai-ready", hookAI);
+
+/* ---- plan card ---- */
+const ACT_LABEL = { "1.2": "Sedentary", "1.375": "Light", "1.55": "Moderate", "1.725": "Very active", "1.9": "Athlete" };
+function renderPlan(T) {
+  const P = fuel.plan || {};
+  const mode = fuel.uiMode || (P.mode === "manual" ? "manual" : "auto");
+  $("#planMode").querySelectorAll("[data-pmode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pmode === mode));
+  const editing = mode === "auto" && (fuel.editingPlan || !T.auto);
+  $("#planView").hidden = mode !== "auto" || editing;
+  $("#planForm").hidden = !editing;
+  $("#goalForm").hidden = mode !== "manual";
+  $("#cancelPlan").hidden = !T.auto && P.mode !== "manual";
+
+  if (mode === "auto" && T.auto && !editing) {
+    $("#tKcal").textContent = T.kcal.toLocaleString();
+    const diff = T.kcal - T.tdee;
+    $("#tWhy").textContent = T.rate === 0 ? "Maintenance calories, to hold your weight steady."
+      : `${T.tdee.toLocaleString()} maintenance ${diff < 0 ? "−" : "+"} ${Math.abs(diff).toLocaleString()} to ${T.rate < 0 ? "lose" : "gain"} about ${Math.abs(Math.round(diff / 500 * 10) / 10)} lb a week.`;
+    const kc = [T.protein * 4, T.carbs * 4, T.fat * 9], sum = kc.reduce((a, b) => a + b, 0) || 1;
+    $("#tMacros").innerHTML = [["Protein", T.protein, kc[0], "var(--p2)"], ["Carbs", T.carbs, kc[1], "var(--p3)"], ["Fat", T.fat, kc[2], "var(--p1)"]]
+      .map(([n, g, k, c]) => `<div class="macro"><span class="label">${n}</span><b>${g}<span class="muted" style="font-size:13px"> g</span></b>
+        <div class="mini"><span style="--c:${c};width:${k / sum * 100}%"></span></div><span class="muted num" style="font-size:11px">${Math.round(k / sum * 100)}% of kcal</span></div>`).join("");
+    const eta = T.weeks ? new Date(Date.now() + T.weeks * 7 * 864e5).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : null;
+    const facts = [
+      ["Current weight", `${fmtW(T.w)} lb`], ["Goal weight", T.goalLb ? `${fmtW(T.goalLb)} lb` : "—"],
+      ["BMR (at rest)", `${T.bmr.toLocaleString()} kcal`], ["Maintenance", `${T.tdee.toLocaleString()} kcal`],
+      ["Activity", ACT_LABEL[String(P.act)] || "—"], ["Reach goal by", eta ? `${eta} (~${Math.ceil(T.weeks)} wk)` : "—"],
+    ];
+    $("#tFacts").innerHTML = facts.map(([k, v]) => `<div><span class="muted">${k}</span><b>${esc(v)}</b></div>`).join("");
+    const warns = [];
+    if (T.floored) warns.push(`That pace would put you under ${T.floor.toLocaleString()} kcal a day, so your target is held at that minimum. Pick a slower pace for a realistic finish date.`);
+    if (T.mismatch) warns.push(`Your goal weight is ${T.goalLb > T.w ? "above" : "below"} your current weight, but your plan is set to ${T.rate < 0 ? "lose" : T.rate > 0 ? "gain" : "maintain"}. Edit your stats to line them up.`);
+    if (T.rate <= -1.5 && T.w < 180) warns.push("Losing 1.5 lb or more a week is aggressive at your size. You'll keep more muscle at 0.5–1 lb a week.");
+    $("#tWarn").hidden = !warns.length; $("#tWarn").textContent = warns.join(" ");
+  }
+  if (editing && !fuel.formFilled) {
+    fuel.formFilled = true;
+    $("#pSex").value = P.sex || "m"; $("#pAge").value = P.age || ""; $("#pFt").value = P.ft || ""; $("#pIn").value = P.inch ?? "";
+    $("#pLb").value = latestWeight() || P.lb || ""; $("#pGoal").value = P.goalLb || "";
+    if (P.act) $("#pAct").value = String(P.act);
+    if (P.rate != null) $("#pRate").value = String(P.rate);
+  }
+  if (!editing) fuel.formFilled = false;
+  if (mode === "manual" && !$("#goalForm").contains(document.activeElement)) { $("#gKcal").value = T.auto ? T.kcal : (+P.kcal || 2500); $("#gP").value = T.auto ? T.protein : (+P.protein || ""); }
+}
+$("#planMode").addEventListener("click", e => {
+  const b = e.target.closest("[data-pmode]"); if (!b) return;
+  const P = fuel.plan || {}, m = b.dataset.pmode;
+  fuel.uiMode = m; fuel.editingPlan = false;
+  // Switching back to Auto with stats already saved: apply it right away.
+  if (m === "auto" && P.mode === "manual" && planReady(P, latestWeight() || +P.lb)) {
+    fuel.plan = { ...P, mode: "auto" }; fuel.uiMode = null;
+    fuel.api.setPlan(fuel.plan).catch(fuelWriteErr); toast("Back on your auto plan");
+  }
+  renderFuel();
+});
+$("#editPlan").onclick = () => { fuel.editingPlan = true; fuel.formFilled = false; renderFuel(); $("#pAge").focus(); };
+$("#cancelPlan").onclick = () => { fuel.editingPlan = false; fuel.uiMode = null; renderFuel(); };
+$("#planForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const age = numIn($("#pAge").value, 100), ft = numIn($("#pFt").value, 8), inch = Math.min(11, numIn($("#pIn").value, 11));
+  const lb = Math.round(parseFloat($("#pLb").value) * 10) / 10, gRaw = parseFloat($("#pGoal").value), goalLb = gRaw ? Math.round(gRaw * 10) / 10 : 0;
+  if (age < 13) return toast("Enter your age (13 or older).");
+  if (ft < 3) return toast("Enter your height in feet and inches.");
+  if (!(lb >= 60 && lb <= 700)) return toast("Enter your weight in pounds.");
+  if (goalLb && !(goalLb >= 60 && goalLb <= 700)) return toast("Goal weight should be in pounds.");
+  const P = fuel.plan || {};
+  const plan = { mode: "auto", sex: $("#pSex").value, age, ft, inch, lb, goalLb, act: +$("#pAct").value, rate: +$("#pRate").value,
+    startLb: P.mode === "auto" && P.startLb ? P.startLb : lb, startDate: P.mode === "auto" && P.startDate ? P.startDate : today() };
+  const needWeigh = latestWeight() !== lb;
+  // Show the new plan immediately; Firestore syncs in the background (also offline).
+  fuel.plan = plan;
+  if (needWeigh) { fuel.weights = fuel.weights.filter(w => w.date !== today()).concat({ date: today(), lb }).sort((a, b) => a.date.localeCompare(b.date)); fuel.api.logWeight(today(), lb).catch(fuelWriteErr); }
+  fuel.api.setPlan(plan).catch(fuelWriteErr);
+  fuel.editingPlan = false; fuel.uiMode = null; document.activeElement?.blur();
+  renderFuel(); toast(`Plan set: ${targets().kcal.toLocaleString()} kcal a day`);
+});
+$("#goalForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const kcal = numIn($("#gKcal").value, 10000), protein = numIn($("#gP").value, 600);
+  if (kcal < 500) return toast("Set a daily goal of at least 500 kcal.");
+  fuel.plan = { ...(fuel.plan || {}), mode: "manual", kcal, protein };
+  fuel.api.setPlan(fuel.plan).catch(fuelWriteErr);
+  fuel.uiMode = null; document.activeElement?.blur(); renderFuel(); toast("Custom goal saved");
+});
+
+/* ---- weigh-ins ---- */
+$("#weighForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const lb = Math.round(parseFloat($("#wLb").value) * 10) / 10;
+  if (!(lb >= 60 && lb <= 700)) return toast("Enter your weight in pounds.");
+  const before = targets().kcal;
+  fuel.weights = fuel.weights.filter(w => w.date !== today()).concat({ date: today(), lb }).sort((a, b) => a.date.localeCompare(b.date));
+  fuel.api.logWeight(today(), lb).catch(fuelWriteErr);
+  $("#wLb").value = ""; document.activeElement?.blur(); renderFuel();
+  const T = targets();
+  toast(T.auto && T.kcal !== before ? `Logged ${fmtW(lb)} lb. New target: ${T.kcal.toLocaleString()} kcal` : `Logged ${fmtW(lb)} lb`);
+});
+function drawWeights() {
+  const pts = fuel.weights.slice(-60), dl = $("#wDelta");
+  if (!pts.length) { dl.textContent = ""; return `<div class="empty"><strong>No weigh-ins</strong>Log your weight and your calorie target adjusts as you go.</div>`; }
+  const first = pts[0], last = pts[pts.length - 1], d = Math.round((last.lb - first.lb) * 10) / 10;
+  dl.textContent = pts.length > 1 ? `${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)} lb since ${new Date(first.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : `${fmtW(last.lb)} lb`;
+  if (pts.length < 2) return `<p class="muted" style="margin:0;font-size:13px">Latest: <b class="num">${fmtW(last.lb)} lb</b>. Log again on another day to see your trend.</p>`;
+  const goal = +fuel.plan?.goalLb || 0;
+  const W = Math.round(Math.min(640, Math.max(300, $("#weightChart").clientWidth || 640))), H = 180, L = 40, R = 12, T = 12, B = 26;
+  const ts = pts.map(p => Date.parse(p.date + "T12:00:00"));
+  let t0 = ts[0], t1 = ts[ts.length - 1]; if (t0 === t1) { t0 -= 864e5; t1 += 864e5; }
+  const vs = pts.map(p => +p.lb).concat(goal && Math.abs(goal - last.lb) < 40 ? [goal] : []);
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 4) { lo -= 2; hi += 2; }
+  const step = niceStep(hi - lo), y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step;
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  let g = "";
+  for (let v = y0; v <= y1 + 1e-9; v += step) g += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="axis" x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${Math.round(v)}</text>`;
+  if (goal && goal >= y0 && goal <= y1) g += `<line x1="${L}" x2="${W - R}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" stroke="var(--p4)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="axis" x="${W - R}" y="${(y(goal) - 5).toFixed(1)}" text-anchor="end">goal ${fmtW(goal)}</text>`;
+  g += `<text class="axis" x="${L}" y="${H - 6}">${new Date(t0).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</text><text class="axis" x="${W - R}" y="${H - 6}" text-anchor="end">${new Date(t1).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</text>`;
+  g += `<path d="${pts.map((p, i) => `${i ? "L" : "M"}${x(ts[i]).toFixed(1)},${y(+p.lb).toFixed(1)}`).join("")}" fill="none" stroke="var(--p2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g += pts.map((p, i) => `<circle cx="${x(ts[i]).toFixed(1)}" cy="${y(+p.lb).toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.5}" fill="${i === pts.length - 1 ? "var(--p2)" : "var(--surface)"}" stroke="var(--p2)" stroke-width="2"><title>${fmtDate(p.date)}: ${fmtW(+p.lb)} lb</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Body weight over time">${g}</svg>`;
+}
+
+window.addEventListener("resize", () => { clearTimeout(renderFuel.t); renderFuel.t = setTimeout(renderFuel, 150); });
+showTab(tab);
+hookAI();
 connect();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<!-- AI meal estimates through Firebase AI Logic (Gemini). Needs AI Logic switched on in the Firebase console.
+     If it can't load, the Calories tab falls back to manual entry only. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
+const cfg = window.SPOTME_FIREBASE;
+if (cfg?.apiKey) {
+  try {
+    const app = initializeApp(cfg, "spotme-ai");
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    const model = getGenerativeModel(ai, {
+      model: cfg.aiModel || "gemini-2.5-flash",
+      generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
+    });
+    const toBase64 = blob => new Promise((ok, bad) => {
+      const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = bad; r.readAsDataURL(blob);
+    });
+    window.spotmeAI = async (prompt, image) => {
+      const parts = [prompt];
+      if (image) parts.push({ inlineData: { data: await toBase64(image), mimeType: image.type || "image/jpeg" } });
+      const res = await model.generateContent(parts);
+      return res.response.text();
+    };
+    window.dispatchEvent(new Event("spotme-ai-ready"));
+  } catch (e) { console.warn("Spot Me AI unavailable", e); }
+}
 </script>
 </body>
 </html>

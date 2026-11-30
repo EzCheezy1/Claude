@@ -6,4 +6,6 @@ window.SPOTME_FIREBASE = {
   authDomain: "spotme-f2572.firebaseapp.com",
   projectId: "spotme-f2572",
   appId: "1:138033912853:web:b8a47c91a8b48306bcc21c",
+  // Gemini model for photo calorie estimates (Firebase → AI Logic). Change this if Google retires it.
+  aiModel: "gemini-2.5-flash",
 };
