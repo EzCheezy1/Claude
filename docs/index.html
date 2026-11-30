@@ -1032,13 +1032,25 @@ function parseJSON(text) {
   const a = s.indexOf("{"), b = s.lastIndexOf("}");
   return JSON.parse(a >= 0 && b > a ? s.slice(a, b + 1) : s);
 }
+// Every Firebase AI error message contains the service URL, so match on the status code and
+// the specific wording, never on the URL.
 function aiErrorText(e) {
-  const m = String(e?.message || e || "").toLowerCase();
+  const raw = String(e?.message || e || ""), m = raw.toLowerCase();
+  const status = +(e?.customErrorData?.status || raw.match(/\[(\d{3})\s*\]/)?.[1] || 0);
   if (navigator.onLine === false) return "No signal. Enter it manually or try again when you're online.";
-  if (m.includes("api-not-enabled") || m.includes("has not been used") || m.includes("ai logic") || m.includes("firebasevertexai")) return "AI isn't switched on in Firebase yet (Build → AI Logic → Get started).";
-  if (m.includes("not found") || m.includes("404")) return "The AI model name in config.js isn't available anymore. Update aiModel there.";
-  if (m.includes("quota") || m.includes("429") || m.includes("rate")) return "Too many estimates right now. Wait a bit and try again.";
+  if (status === 429 || m.includes("quota") || m.includes("resource_exhausted")) {
+    if (m.includes("per day") || m.includes("perday")) {
+      const h = raw.match(/retry in (?:(\d+)h)?(?:(\d+)m)?/i), hrs = h ? +(h[1] || 0) + (+(h[2] || 0) >= 30 ? 1 : 0) : 0;
+      return `Today's free AI limit is used up (20 estimates a day, shared by everyone on the app). It resets ${hrs ? `in about ${hrs} hour${hrs === 1 ? "" : "s"}` : "tomorrow"}. You can still enter food manually.`;
+    }
+    return "Too many estimates in a row. Wait a minute and try again.";
+  }
+  if (m.includes("app check")) return "Firebase App Check is blocking the AI. In Firebase → App Check → APIs, set Firebase AI Logic to Unenforced.";
+  if (m.includes("api-not-enabled") || m.includes("requires the firebase ai api") || m.includes("has not been used")) return "AI isn't switched on in Firebase yet (Build → AI Logic → Get started).";
+  if (status === 404 || m.includes("no longer available")) return "The AI model in config.js isn't available anymore. Update aiModel there.";
+  if (status === 401 || status === 403) return "Firebase refused the AI request (permission problem). Check AI Logic and App Check in the Firebase console.";
   if (m.includes("safety") || m.includes("blocked")) return "The AI couldn't estimate that. Try a different photo or description.";
+  if (status >= 500) return "Google's AI service is having trouble. Try again in a minute.";
   return "Couldn't get an estimate. Try again.";
 }
 $("#aiGo").onclick = async () => {
