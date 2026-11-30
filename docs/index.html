@@ -470,7 +470,7 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); ma
 <datalist id="titleList"><option value="Push"><option value="Pull"><option value="Legs"><option value="Upper"><option value="Lower"><option value="Full body"><option value="Arms"></datalist>
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=6"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1256,7 +1256,9 @@ if (cfg?.apiKey) {
     const app = initializeApp(cfg, "spotme-ai");
     const ai = getAI(app, { backend: new GoogleAIBackend() });
     // Each model has its own free daily limit, so try them in order and skip any that ran out today.
-    const names = cfg.aiModels?.length ? cfg.aiModels : [cfg.aiModel || "gemini-3.8-flash"];
+    // Built-in backups too, so a phone holding an old cached config.js still has somewhere to fall back to.
+    const BACKUPS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
+    const names = [...new Set([...(cfg.aiModels || []), cfg.aiModel, ...BACKUPS].filter(n => n && n !== "gemini-2.5-flash"))];
     const models = {};
     const getModel = n => models[n] ||= getGenerativeModel(ai, { model: n, generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
     const SKIP_KEY = "spotme-ai-skip-v1";
